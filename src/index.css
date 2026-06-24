@@ -1,0 +1,135 @@
+@import url('https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;500;600;700&family=Noto+Sans+SC:wght@300;400;500;600;700&family=Inter:wght@400;500;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 0 0% 100%;
+    --foreground: 24 23% 29%;
+    --card: 30 33% 98%;
+    --card-foreground: 24 23% 29%;
+    --popover: 30 33% 98%;
+    --popover-foreground: 24 23% 29%;
+    --primary: 24 23% 29%;
+    --primary-foreground: 30 33% 98%;
+    --secondary: 30 20% 94%;
+    --secondary-foreground: 24 23% 29%;
+    --muted: 30 20% 94%;
+    --muted-foreground: 0 0% 61%;
+    --accent: 30 20% 94%;
+    --accent-foreground: 24 23% 29%;
+    --destructive: 0 30% 60%;
+    --destructive-foreground: 30 33% 98%;
+    --border: 30 20% 78%;
+    --input: 30 20% 94%;
+    --ring: 24 23% 29%;
+    --radius: 0.5rem;
+    --chart-1: 135 16% 50%;
+    --chart-2: 210 30% 51%;
+    --chart-3: 25 52% 62%;
+    --chart-4: 300 13% 50%;
+    --chart-5: 45 40% 56%;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-[#F5F0EB] text-[#5C4A3A] antialiased;
+    font-family: 'Noto Sans SC', sans-serif;
+  }
+
+  h1, h2, h3 {
+    font-family: 'Noto Serif SC', serif;
+  }
+}
+
+@layer components {
+  .card-campus {
+    @apply bg-[#FDFBF9] rounded-xl border border-[#D4C5B0] transition-all duration-300;
+    box-shadow: 0 1px 3px rgba(92, 74, 58, 0.06);
+  }
+  .card-campus:hover {
+    box-shadow: 0 4px 12px rgba(92, 74, 58, 0.12);
+    @apply -translate-y-0.5;
+  }
+
+  .btn-primary-campus {
+    @apply bg-[#5C4A3A] text-[#FDFBF9] px-5 py-2.5 rounded-lg font-medium transition-all duration-200;
+    box-shadow: 0 2px 8px rgba(92, 74, 58, 0.2);
+  }
+  .btn-primary-campus:hover {
+    @apply bg-[#4A3D30] -translate-y-px;
+    box-shadow: 0 4px 12px rgba(92, 74, 58, 0.3);
+  }
+
+  .btn-ghost-campus {
+    @apply border border-[#D4C5B0] text-[#A08B6D] px-5 py-2.5 rounded-lg font-medium transition-all duration-200;
+  }
+  .btn-ghost-campus:hover {
+    @apply bg-[#F5F0EB];
+  }
+
+  .status-badge {
+    @apply inline-flex items-center px-3 py-1 rounded-full text-xs font-medium;
+  }
+}
+
+@layer utilities {
+  .font-serif-sc {
+    font-family: 'Noto Serif SC', serif;
+  }
+  .font-sans-sc {
+    font-family: 'Noto Sans SC', sans-serif;
+  }
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #D4C5B0;
+}
+::-webkit-scrollbar-thumb {
+  background: #A08B6D;
+  border-radius: 4px;
+}
+
+/* AI pulse animation */
+@keyframes ai-pulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.05); }
+}
+.animate-ai-pulse {
+  animation: ai-pulse 2s ease-in-out infinite;
+}
+
+/* Map pulse animation */
+@keyframes map-pulse {
+  0% { transform: scale(1); opacity: 0.4; }
+  100% { transform: scale(1.5); opacity: 0; }
+}
+.animate-map-pulse {
+  animation: map-pulse 2s ease-out infinite;
+}
+
+/* Typing animation */
+@keyframes typing-dot {
+  0%, 60%, 100% { transform: translateY(0); }
+  30% { transform: translateY(-4px); }
+}
+.typing-dot {
+  animation: typing-dot 1.4s ease-in-out infinite;
+}
+.typing-dot:nth-child(2) { animation-delay: 0.2s; }
+.typing-dot:nth-child(3) { animation-delay: 0.4s; }
+
+/* Flow line animation */
+@keyframes flow-line {
+  0% { stroke-dashoffset: 20; }
+  100% { stroke-dashoffset: 0; }
+}
